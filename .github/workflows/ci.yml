@@ -13,6 +13,8 @@ jobs:
     name: Test and build on macOS
     runs-on: xcode-27
     timeout-minutes: 30
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
@@ -34,19 +36,19 @@ jobs:
           swift test --disable-xctest \
             --skip '(visionRecognizesLocalEnglishAndChineseText|screenshotOCRKeepsOneVisiblePanelFromClickToResult)'
 
-      - name: Build and verify the distribution ZIP
+      - name: Build and verify the distribution DMG
         id: package
         run: |
-          archive="$(./Scripts/package-release.sh --local)"
-          test -f "$archive"
-          printf 'archive=%s\n' "$archive" >> "$GITHUB_OUTPUT"
+          image="$(./Scripts/package-release.sh --local-dmg)"
+          test -f "$image"
+          printf 'image=%s\n' "$image" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v7
+        id: upload
         with:
-          name: quietfacet-macos-arm64
-          path: ${{ steps.package.outputs.archive }}
+          path: ${{ steps.package.outputs.image }}
           if-no-files-found: error
-          compression-level: 0
+          archive: false
           overwrite: true
 
   publish-release:
@@ -60,10 +62,10 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: quietfacet-macos-arm64
+          artifact-ids: ${{ needs.test-and-build.outputs.artifact-id }}
           path: dist
 
-      - name: Publish the verified ZIP
+      - name: Publish the verified DMG
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -73,11 +75,11 @@ jobs:
             echo "::error::Use a version tag in the form vMAJOR.MINOR.PATCH."
             exit 1
           fi
-          archive="dist/QuietFacet-${RELEASE_TAG#v}-local.zip"
-          if [[ ! -f "$archive" ]]; then
+          image="dist/QuietFacet-${RELEASE_TAG#v}-local.dmg"
+          if [[ ! -f "$image" ]]; then
             echo "::error::The tag must match the packaged app version."
             exit 1
           fi
-          gh release create "$RELEASE_TAG" "$archive" \
+          gh release create "$RELEASE_TAG" "$image" \
             --verify-tag --prerelease --generate-notes \
             --notes '适用于 Apple 芯片 Mac。此测试包使用临时签名，尚未通过 Apple 公证。'

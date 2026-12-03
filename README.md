@@ -48,9 +48,9 @@ swift test --disable-xctest -Xswiftc -load-plugin-library \
 
 ## GitHub Releases
 
-CI 测试通过后会构建 macOS arm64 ZIP。每次成功运行的包都可在 Actions 的 `quietfacet-macos-arm64` 产物中下载。ZIP 内含 `QuietFacet.app`，应用内嵌访达扩展和音频组件安装包。
+CI 测试通过后会构建并校验 macOS arm64 DMG。每次成功运行的 `QuietFacet-<版本>-local.dmg` 都可直接从 Actions 产物中下载。打开 DMG 后，可将 `QuietFacet.app` 拖入「应用程序」。应用内嵌访达扩展和音频组件安装包。
 
-推送与应用版本一致的 `vMAJOR.MINOR.PATCH` 标签后，CI 会在 GitHub Releases 创建同名预发布并附上 ZIP。当前自动发布的包使用临时签名，尚未通过 Apple 公证。正式分发流程见[发布包验收](doc/verification/release.md#发布包)。
+推送与应用版本一致的 `vMAJOR.MINOR.PATCH` 标签后，CI 会在 GitHub Releases 创建同名预发布并附上 DMG。当前自动发布的包使用临时签名，尚未通过 Apple 公证。可用 `./Scripts/package-release.sh --local-dmg` 在本机构建同类安装包。正式分发流程见[发布包验收](doc/verification/release.md#发布包)。
 
 ## 项目文档
 
