@@ -7,8 +7,8 @@
     <key>CFBundleDisplayName</key><string>QuietFacet Finder</string>
     <key>CFBundleExecutable</key><string>QuietFacetFinderSync</string>
     <key>CFBundlePackageType</key><string>XPC!</string>
-    <key>CFBundleShortVersionString</key><string>0.1.5</string>
-    <key>CFBundleVersion</key><string>6</string>
+    <key>CFBundleShortVersionString</key><string>0.1.6</string>
+    <key>CFBundleVersion</key><string>7</string>
     <key>LSMinimumSystemVersion</key><string>27.0</string>
     <key>NSExtension</key>
     <dict>
