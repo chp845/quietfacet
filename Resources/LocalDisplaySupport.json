@@ -1,0 +1,24 @@
+[
+  {
+    "feature": "enableDither",
+    "profile": {
+      "connection": "builtIn",
+      "driver": "IOMobileFramebufferShim",
+      "macModel": "Mac17,2",
+      "macOSBuild": "26B131",
+      "product": 41054,
+      "vendor": 1552
+    }
+  },
+  {
+    "feature": "uniformity2D",
+    "profile": {
+      "connection": "builtIn",
+      "driver": "IOMobileFramebufferShim",
+      "macModel": "Mac17,2",
+      "macOSBuild": "26B131",
+      "product": 41054,
+      "vendor": 1552
+    }
+  }
+]

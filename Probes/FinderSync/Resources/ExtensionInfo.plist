@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key><string>local.quietfacet.FinderProbe.FinderSync</string>
+    <key>CFBundleName</key><string>QuietFacet Finder Sync Probe</string>
+    <key>CFBundleDisplayName</key><string>QuietFacet Finder Sync Probe</string>
+    <key>CFBundleExecutable</key><string>QuietFacetFinderSyncProbe</string>
+    <key>CFBundlePackageType</key><string>XPC!</string>
+    <key>CFBundleShortVersionString</key><string>1.0</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>LSMinimumSystemVersion</key><string>27.0</string>
+    <key>NSExtension</key>
+    <dict>
+        <key>NSExtensionPointIdentifier</key><string>com.apple.FinderSync</string>
+        <key>NSExtensionPrincipalClass</key><string>QuietFacetFinderProbeController</string>
+    </dict>
+</dict>
+</plist>

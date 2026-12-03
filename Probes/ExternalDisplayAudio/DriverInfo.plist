@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key><string>local.quietfacet.audio-probe.driver</string>
+    <key>CFBundleName</key><string>QuietFacetAudioProbe</string>
+    <key>CFBundleExecutable</key><string>QuietFacetAudioProbe</string>
+    <key>CFBundlePackageType</key><string>BNDL</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>CFBundleShortVersionString</key><string>0.1</string>
+    <key>CFPlugInFactories</key>
+    <dict><key>517B16BF-4556-4E27-9B09-64B3386698F1</key><string>QuietFacetAudioFactory</string></dict>
+    <key>CFPlugInTypes</key>
+    <dict>
+        <key>443ABAB8-E7B3-491A-B985-BEB9187030DB</key>
+        <array><string>517B16BF-4556-4E27-9B09-64B3386698F1</string></array>
+    </dict>
+</dict>
+</plist>

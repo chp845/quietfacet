@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key><string>local.quietfacet.audio.channel</string>
+    <key>ProgramArguments</key>
+    <array><string>/Library/Application Support/QuietFacet/AudioChannel</string></array>
+    <key>UserName</key><string>_coreaudiod</string>
+    <key>MachServices</key>
+    <dict>
+        <key>local.quietfacet.audio.channel.app</key><true/>
+        <key>local.quietfacet.audio.channel.driver</key><true/>
+    </dict>
+</dict>
+</plist>

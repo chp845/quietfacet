@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key><string>local.quietfacet.QuietFacet</string>
+    <key>CFBundleName</key><string>QuietFacet</string>
+    <key>CFBundleExecutable</key><string>QuietFacet</string>
+    <key>CFBundleIconFile</key><string>QuietFacet.icns</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleDevelopmentRegion</key><string>en</string>
+    <key>CFBundleLocalizations</key>
+    <array><string>en</string><string>zh-Hans</string></array>
+    <key>CFBundleShortVersionString</key><string>0.1.5</string>
+    <key>CFBundleVersion</key><string>6</string>
+    <key>LSMinimumSystemVersion</key><string>27.0</string>
+    <key>CFBundleURLTypes</key>
+    <array><dict>
+        <key>CFBundleURLName</key><string>local.quietfacet.QuietFacet.finder</string>
+        <key>CFBundleURLSchemes</key><array><string>quietfacet-finder</string></array>
+    </dict></array>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+</dict>
+</plist>

@@ -1,0 +1,9 @@
+#!/bin/sh
+# Core Audio restarts automatically after the component is installed on the boot volume.
+if [ "$3" = / ]; then
+    service=/Library/LaunchDaemons/local.quietfacet.audio.channel.plist
+    /bin/launchctl bootout system/local.quietfacet.audio.channel 2>/dev/null || true
+    /bin/launchctl bootstrap system "$service" || exit 1
+    /usr/bin/killall -TERM coreaudiod || true
+fi
+exit 0

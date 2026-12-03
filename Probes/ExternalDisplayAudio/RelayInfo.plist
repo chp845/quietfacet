@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key><string>local.quietfacet.audio-probe.relay</string>
+    <key>CFBundleName</key><string>QuietFacet Audio Probe</string>
+    <key>CFBundleExecutable</key><string>QuietFacetAudioProbeRelay</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>CFBundleShortVersionString</key><string>0.1</string>
+    <key>LSUIElement</key><true/>
+    <key>LSMinimumSystemVersion</key><string>27.0</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>QuietFacet Audio Probe reads its virtual loopback input to play it through the LEN-A570-B-C display. It does not read the Mac microphone or record audio to disk.</string>
+</dict>
+</plist>
