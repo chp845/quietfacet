@@ -28,7 +28,11 @@ jobs:
           xcrun --sdk macosx --show-sdk-version
 
       - name: Run Swift tests
-        run: swift test --disable-xctest
+        # The hosted macOS VM returned a Vision error for accurate OCR.
+        # Run these two Vision integration tests on a physical Mac.
+        run: |
+          swift test --disable-xctest \
+            --skip '(visionRecognizesLocalEnglishAndChineseText|screenshotOCRKeepsOneVisiblePanelFromClickToResult)'
 
       - name: Build and verify the distribution ZIP
         id: package

@@ -44,7 +44,7 @@ swift test --disable-xctest -Xswiftc -load-plugin-library \
   -Xswiftc "$(xcode-select -p)/usr/lib/swift/host/plugins/testing/libTestingMacros.dylib"
 ```
 
-[GitHub Actions 工作流](.github/workflows/ci.yml)在推送、拉取请求或手动触发时，使用 GitHub 托管的 arm64 `xcode-27` runner 和 Xcode 27.2 执行 Swift 测试、应用打包及嵌套签名校验。屏录授权、访达菜单、物理快捷键、外接显示器兼容性和发布签名按[真机验收记录](doc/verification/release.md)中的流程验证。
+[GitHub Actions 工作流](.github/workflows/ci.yml)在推送、拉取请求或手动触发时，使用 GitHub 托管的 arm64 `xcode-27` runner 和 Xcode 27.2 执行 Swift 测试、应用打包及嵌套签名校验。托管 runner 跳过两项调用真实 Vision 的 OCR 集成测试，上面的本地命令仍会运行这两项。屏录授权、访达菜单、物理快捷键、外接显示器兼容性和发布签名按[真机验收记录](doc/verification/release.md)中的流程验证。
 
 ## GitHub Releases
 
