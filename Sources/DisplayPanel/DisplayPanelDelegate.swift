@@ -1022,7 +1022,9 @@ final class DisplayPanelDelegate: NSObject, NSApplicationDelegate {
         updateControls()
     }
 
-    private func startCapture(_ mode: CaptureMode) { capture.start(mode, preferences: preferences) }
+    private func startCapture(_ mode: CaptureMode) {
+        capture.start(mode, preferences: preferences, visibleStatusMenu: statusPanel.visibleWindowID)
+    }
 
     @objc private func menuCapture(_ item: NSMenuItem) {
         guard let value = item.representedObject as? String, let mode = CaptureMode(rawValue: value) else { return }

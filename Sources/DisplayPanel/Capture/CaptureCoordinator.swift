@@ -44,7 +44,8 @@ final class CaptureCoordinator {
         self.screenRecordingAllowed = screenRecordingAllowed
     }
 
-    func start(_ mode: CaptureMode, preferences: AppPreferences, verification: LiveCaptureCheck? = nil) {
+    func start(_ mode: CaptureMode, preferences: AppPreferences, visibleStatusMenu: CGWindowID? = nil,
+               verification: LiveCaptureCheck? = nil) {
         guard !modal, resultPanel == nil else { return }
         cancel()
         self.verification = verification
@@ -60,7 +61,7 @@ final class CaptureCoordinator {
             return
         }
         switch mode {
-        case .region, .fixed: prepareSelection(mode, startingOn: display)
+        case .region, .fixed: prepareSelection(mode, startingOn: display, visibleStatusMenu: visibleStatusMenu)
         case .window: showSelection(mode, displays: CaptureDisplay.all)
         case .screen: acquire(display: display, area: display.bounds, window: nil, rememberRegion: false)
         case .previous:
@@ -74,7 +75,7 @@ final class CaptureCoordinator {
             } else if let verification {
                 verification.finish(.failure(LiveCaptureError.noPreviousRegion))
             } else {
-                prepareSelection(.region, startingOn: display,
+                prepareSelection(.region, startingOn: display, visibleStatusMenu: visibleStatusMenu,
                                  note: language.text("上次选区已失效。请拖动选择新区域。",
                                                      "The previous region is unavailable. Drag to select a new one."))
             }
@@ -124,7 +125,8 @@ final class CaptureCoordinator {
         }
     }
 
-    private func prepareSelection(_ mode: CaptureMode, startingOn initialDisplay: CaptureDisplay, note: String? = nil) {
+    private func prepareSelection(_ mode: CaptureMode, startingOn initialDisplay: CaptureDisplay,
+                                  visibleStatusMenu: CGWindowID?, note: String? = nil) {
         let displays = [initialDisplay] + CaptureDisplay.all.filter { $0.id != initialDisplay.id }
         let id = sessionID
         imageTask = Task { [weak self] in
@@ -134,7 +136,8 @@ final class CaptureCoordinator {
                 var frames: [CGDirectDisplayID: CGImage] = [:]
                 for display in displays {
                     try Task.checkCancellation()
-                    frames[display.id] = try await service.capture(CaptureTarget(display: display.id, window: nil))
+                    let target = CaptureTarget(display: display.id, window: nil, includedOwnWindow: visibleStatusMenu)
+                    frames[display.id] = try await service.capture(target)
                 }
                 guard !Task.isCancelled, id == sessionID else { return }
                 let currentDisplays = CaptureDisplay.all

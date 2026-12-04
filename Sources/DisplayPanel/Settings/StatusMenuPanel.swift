@@ -28,6 +28,10 @@ final class StatusMenuPanel {
     private var openMenus: [NSMenu] = []
     private var expanded: Set<ObjectIdentifier> = []
     var isVisible: Bool { panel?.isVisible == true }
+    var visibleWindowID: CGWindowID? {
+        guard let panel, panel.isVisible, panel.windowNumber > 0 else { return nil }
+        return CGWindowID(exactly: panel.windowNumber)
+    }
     var isConfirming: Bool { confirmationMenu != nil }
     var verificationWindow: NSWindow? { panel }
 
